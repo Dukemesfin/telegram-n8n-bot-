@@ -1,0 +1,699 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        -176
+      ],
+      "id": "142bc7a7-9a02-4833-b74a-683e870f4cce",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {},
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -288,
+        240
+      ],
+      "id": "d0bc7290-fb77-42da-a2e1-05d722c757d0",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://hnrss.org/frontpage",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        64,
+        -240
+      ],
+      "id": "4a885e63-61ed-4bf4-adf5-c6f1bf32daa8",
+      "name": "RSS Read1"
+    },
+    {
+      "parameters": {
+        "text": "=here is the hacker news {{ $json.creator }}\n{{ $json.title }}{{ $json.link }}\n{{ $json.pubDate }}\n\n{{ $json['dc:creator'] }}\n{{ $json.comments }}\n{{ $json.content }}{{ $json.stdout }}",
+        "replyMarkup": "=\n",
+        "forceReply": {},
+        "replyKeyboardOptions": {},
+        "replyKeyboardRemove": {},
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "6c21bf76-5e73-43a1-8ad6-2a8a15cfa4a6",
+      "name": "Send a text message",
+      "webhookId": "82780f5b-48fa-4298-bcfc-52d58a097aac",
+      "credentials": {
+        "telegramApi": {
+          "id": "pvjhBZC3pWBVUX7I",
+          "name": "Unnamed credential"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "maxItems": 3
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        224,
+        -208
+      ],
+      "id": "225bb214-a2a9-42c3-b611-ef54dc914e33",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "command": "echo \"Hello from duke\nhow are you doing\"\n"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        144,
+        144
+      ],
+      "id": "08055f3b-ee8e-485d-9210-70362d434afa",
+      "name": "Execute Command"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        768,
+        -384
+      ],
+      "id": "e23272b0-cb62-45e9-9e9f-937e01d27655",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=your job is to summarize the articles in 2 sentences go!!\n {{ $json.creator }}\n{{ $json.title }}\n{{ $json.link }}\n{{ $json.pubDate }}\n{{ $json.content }}\n\n{{ $json['dc:creator'] }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        368,
+        -496
+      ],
+      "id": "127f5fe1-249b-49e3-acf8-7124334b6a34",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmOllama",
+      "typeVersion": 1,
+      "position": [
+        112,
+        -464
+      ],
+      "id": "acf0d50b-9817-46fa-9b72-4466c863fef8",
+      "name": "Ollama Model"
+    }
+  ],
+  "pinData": {
+    "RSS Read1": [
+      {
+        "json": {
+          "creator": "ineedasername",
+          "title": "FBI looks into dead or missing scientists tied to NASA, Blue Origin, SpaceX",
+          "link": "https://fortune.com/2026/04/21/scientists-disappear-die-nasa-space-blue-origin-spacex/",
+          "pubDate": "Wed, 22 Apr 2026 02:49:40 +0000",
+          "dc:creator": "ineedasername",
+          "comments": "https://news.ycombinator.com/item?id=47858246",
+          "content": "\n<p>Article URL: <a href=\"https://fortune.com/2026/04/21/scientists-disappear-die-nasa-space-blue-origin-spacex/\">https://fortune.com/2026/04/21/scientists-disappear-die-nasa-space-blue-origin-spacex/</a></p>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47858246\">https://news.ycombinator.com/item?id=47858246</a></p>\n<p>Points: 87</p>\n<p># Comments: 18</p>\n",
+          "contentSnippet": "Article URL: https://fortune.com/2026/04/21/scientists-disappear-die-nasa-space-blue-origin-spacex/\nComments URL: https://news.ycombinator.com/item?id=47858246\nPoints: 87\n# Comments: 18",
+          "guid": "https://news.ycombinator.com/item?id=47858246",
+          "isoDate": "2026-04-22T02:49:40.000Z"
+        },
+        "pairedItem": [
+          {
+            "item": 0
+          }
+        ]
+      },
+      {
+        "json": {
+          "creator": "sorcercode",
+          "title": "Kuri – Zig based agent-browser alternative",
+          "link": "https://github.com/justrach/kuri",
+          "pubDate": "Wed, 22 Apr 2026 02:15:38 +0000",
+          "dc:creator": "sorcercode",
+          "comments": "https://news.ycombinator.com/item?id=47857964",
+          "content": "\n<p>Article URL: <a href=\"https://github.com/justrach/kuri\">https://github.com/justrach/kuri</a></p>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47857964\">https://news.ycombinator.com/item?id=47857964</a></p>\n<p>Points: 7</p>\n<p># Comments: 1</p>\n",
+          "contentSnippet": "Article URL: https://github.com/justrach/kuri\nComments URL: https://news.ycombinator.com/item?id=47857964\nPoints: 7\n# Comments: 1",
+          "guid": "https://news.ycombinator.com/item?id=47857964",
+          "isoDate": "2026-04-22T02:15:38.000Z"
+        },
+        "pairedItem": [
+          {
+            "item": 0
+          }
+        ]
+      },
+      {
+        "json": {
+          "creator": "tambourine_man",
+          "title": "Global growth in solar \"the largest ever observed for any source\"",
+          "link": "https://arstechnica.com/science/2026/04/global-growth-in-solar-the-largest-ever-observed-for-any-source/",
+          "pubDate": "Wed, 22 Apr 2026 01:25:04 +0000",
+          "dc:creator": "tambourine_man",
+          "comments": "https://news.ycombinator.com/item?id=47857509",
+          "content": "\n<p>Article URL: <a href=\"https://arstechnica.com/science/2026/04/global-growth-in-solar-the-largest-ever-observed-for-any-source/\">https://arstechnica.com/science/2026/04/global-growth-in-solar-the-largest-ever-observed-for-any-source/</a></p>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47857509\">https://news.ycombinator.com/item?id=47857509</a></p>\n<p>Points: 60</p>\n<p># Comments: 4</p>\n",
+          "contentSnippet": "Article URL: https://arstechnica.com/science/2026/04/global-growth-in-solar-the-largest-ever-observed-for-any-source/\nComments URL: https://news.ycombinator.com/item?id=47857509\nPoints: 60\n# Comments: 4",
+          "guid": "https://news.ycombinator.com/item?id=47857509",
+          "isoDate": "2026-04-22T01:25:04.000Z"
+        },
+        "pairedItem": [
+          {
+            "item": 0
+          }
+        ]
+      },
+      {
+        "json": {
+          "creator": "zdw",
+          "title": "Drunk post: Things I've learned as a senior engineer (2021)",
+          "link": "https://luminousmen.substack.com/p/drunk-post-things-ive-learned-as",
+          "pubDate": "Tue, 21 Apr 2026 23:53:45 +0000",
+          "dc:creator": "zdw",
+          "comments": "https://news.ycombinator.com/item?id=47856535",
+          "content": "\n<p>Article URL: <a href=\"https://luminousmen.substack.com/p/drunk-post-things-ive-learned-as\">https://luminousmen.substack.com/p/drunk-post-things-ive-learned-as</a></p>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47856535\">https://news.ycombinator.com/item?id=47856535</a></p>\n<p>Points: 101</p>\n<p># Comments: 50</p>\n",
+          "contentSnippet": "Article URL: https://luminousmen.substack.com/p/drunk-post-things-ive-learned-as\nComments URL: https://news.ycombinator.com/item?id=47856535\nPoints: 101\n# Comments: 50",
+          "guid": "https://news.ycombinator.com/item?id=47856535",
+          "isoDate": "2026-04-21T23:53:45.000Z"
+        },
+        "pairedItem": [
+          {
+            "item": 0
+          }
+        ]
+      },
+      {
+        "json": {
+          "creator": "dmarcos",
+          "title": "SpaceX says it has agreement to acquire Cursor for $60B",
+          "link": "https://twitter.com/spacex/status/2046713419978453374",
+          "pubDate": "Tue, 21 Apr 2026 22:13:18 +0000",
+          "dc:creator": "dmarcos",
+          "comments": "https://news.ycombinator.com/item?id=47855293",
+          "content": "\n<p><a href=\"https://www.reuters.com/technology/spacex-says-it-has-option-acquire-startup-cursor-60-billion-2026-04-21/\" rel=\"nofollow\">https://www.reuters.com/technology/spacex-says-it-has-option...</a><p><a href=\"https://www.nytimes.com/2026/04/21/business/spacex-cursor-deal.html\" rel=\"nofollow\">https://www.nytimes.com/2026/04/21/business/spacex-cursor-de...</a> (<a href=\"https://archive.ph/c2Tac\" rel=\"nofollow\">https://archive.ph/c2Tac</a>)<p><a href=\"https://www.bloomberg.com/news/articles/2026-04-21/spacex-says-has-agreement-to-acquire-cursor-for-60-billion\" rel=\"nofollow\">https://www.bloomberg.com/news/articles/2026-04-21/spacex-sa...</a></p>\n<hr>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47855293\">https://news.ycombinator.com/item?id=47855293</a></p>\n<p>Points: 472</p>\n<p># Comments: 580</p>\n",
+          "contentSnippet": "https://www.reuters.com/technology/spacex-says-it-has-option...\nhttps://www.nytimes.com/2026/04/21/business/spacex-cursor-de... (https://archive.ph/c2Tac)\nhttps://www.bloomberg.com/news/articles/2026-04-21/spacex-sa...\nComments URL: https://news.ycombinator.com/item?id=47855293\nPoints: 472\n# Comments: 580",
+          "guid": "https://news.ycombinator.com/item?id=47855293",
+          "isoDate": "2026-04-21T22:13:18.000Z"
+        },
+        "pairedItem": [
+          {
+            "item": 0
+          }
+        ]
+      },
+      {
+        "json": {
+          "creator": "JamesMcMinn",
+          "title": "Claude Code to be removed from Anthropic's Pro plan?",
+          "link": "https://bsky.app/profile/edzitron.com/post/3mjzxwfx3qs2a",
+          "pubDate": "Tue, 21 Apr 2026 21:03:04 +0000",
+          "dc:creator": "JamesMcMinn",
+          "comments": "https://news.ycombinator.com/item?id=47854477",
+          "content": "\n<p><a href=\"https://x.com/TheAmolAvasare/status/2046725498592722972\" rel=\"nofollow\">https://x.com/TheAmolAvasare/status/2046725498592722972</a><p><a href=\"https://xcancel.com/TheAmolAvasare/status/2046725498592722972\" rel=\"nofollow\">https://xcancel.com/TheAmolAvasare/status/204672549859272297...</a></p>\n<hr>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47854477\">https://news.ycombinator.com/item?id=47854477</a></p>\n<p>Points: 472</p>\n<p># Comments: 457</p>\n",
+          "contentSnippet": "https://x.com/TheAmolAvasare/status/2046725498592722972\nhttps://xcancel.com/TheAmolAvasare/status/204672549859272297...\nComments URL: https://news.ycombinator.com/item?id=47854477\nPoints: 472\n# Comments: 457",
+          "guid": "https://news.ycombinator.com/item?id=47854477",
+          "isoDate": "2026-04-21T21:03:04.000Z"
+        },
+        "pairedItem": [
+          {
+            "item": 0
+          }
+        ]
+      },
+      {
+        "json": {
+          "creator": "wahnfrieden",
+          "title": "ChatGPT Images 2.0",
+          "link": "https://openai.com/index/introducing-chatgpt-images-2-0/",
+          "pubDate": "Tue, 21 Apr 2026 18:50:00 +0000",
+          "dc:creator": "wahnfrieden",
+          "comments": "https://news.ycombinator.com/item?id=47852835",
+          "content": "\n<p>Livestream: <a href=\"https://openai.com/live/\" rel=\"nofollow\">https://openai.com/live/</a><p>System card: <a href=\"https://deploymentsafety.openai.com/chatgpt-images-2-0/chatgpt-images-2-0.pdf\" rel=\"nofollow\">https://deploymentsafety.openai.com/chatgpt-images-2-0/chatg...</a></p>\n<hr>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47852835\">https://news.ycombinator.com/item?id=47852835</a></p>\n<p>Points: 669</p>\n<p># Comments: 532</p>\n",
+          "contentSnippet": "Livestream: https://openai.com/live/\nSystem card: https://deploymentsafety.openai.com/chatgpt-images-2-0/chatg...\nComments URL: https://news.ycombinator.com/item?id=47852835\nPoints: 669\n# Comments: 532",
+          "guid": "https://news.ycombinator.com/item?id=47852835",
+          "isoDate": "2026-04-21T18:50:00.000Z"
+        },
+        "pairedItem": [
+          {
+            "item": 0
+          }
+        ]
+      },
+      {
+        "json": {
+          "creator": "Trollmann",
+          "title": "Framework Laptop 13 Pro",
+          "link": "https://frame.work/laptop13pro",
+          "pubDate": "Tue, 21 Apr 2026 18:00:34 +0000",
+          "dc:creator": "Trollmann",
+          "comments": "https://news.ycombinator.com/item?id=47852177",
+          "content": "\n<p>Article URL: <a href=\"https://frame.work/laptop13pro\">https://frame.work/laptop13pro</a></p>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47852177\">https://news.ycombinator.com/item?id=47852177</a></p>\n<p>Points: 1110</p>\n<p># Comments: 573</p>\n",
+          "contentSnippet": "Article URL: https://frame.work/laptop13pro\nComments URL: https://news.ycombinator.com/item?id=47852177\nPoints: 1110\n# Comments: 573",
+          "guid": "https://news.ycombinator.com/item?id=47852177",
+          "isoDate": "2026-04-21T18:00:34.000Z"
+        },
+        "pairedItem": [
+          {
+            "item": 0
+          }
+        ]
+      },
+      {
+        "json": {
+          "creator": "petecooper",
+          "title": "Cal.diy: open-source community edition of cal.com",
+          "link": "https://github.com/calcom/cal.diy",
+          "pubDate": "Tue, 21 Apr 2026 17:58:21 +0000",
+          "dc:creator": "petecooper",
+          "comments": "https://news.ycombinator.com/item?id=47852155",
+          "content": "\n<p>Article URL: <a href=\"https://github.com/calcom/cal.diy\">https://github.com/calcom/cal.diy</a></p>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47852155\">https://news.ycombinator.com/item?id=47852155</a></p>\n<p>Points: 183</p>\n<p># Comments: 46</p>\n",
+          "contentSnippet": "Article URL: https://github.com/calcom/cal.diy\nComments URL: https://news.ycombinator.com/item?id=47852155\nPoints: 183\n# Comments: 46",
+          "guid": "https://news.ycombinator.com/item?id=47852155",
+          "isoDate": "2026-04-21T17:58:21.000Z"
+        },
+        "pairedItem": [
+          {
+            "item": 0
+          }
+        ]
+      },
+      {
+        "json": {
+          "creator": "dlx",
+          "title": "Meta to start capturing employee mouse movements, keystrokes for AI training",
+          "link": "https://www.reuters.com/sustainability/boards-policy-regulation/meta-start-capturing-employee-mouse-movements-keystrokes-ai-training-data-2026-04-21/",
+          "pubDate": "Tue, 21 Apr 2026 17:40:39 +0000",
+          "dc:creator": "dlx",
+          "comments": "https://news.ycombinator.com/item?id=47851948",
+          "content": "\n<p>Alt link: <a href=\"https://tech.yahoo.com/ai/meta-ai/articles/exclusive-meta-start-capturing-employee-162745587.html\" rel=\"nofollow\">https://tech.yahoo.com/ai/meta-ai/articles/exclusive-meta-st...</a></p>\n<hr>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47851948\">https://news.ycombinator.com/item?id=47851948</a></p>\n<p>Points: 454</p>\n<p># Comments: 346</p>\n",
+          "contentSnippet": "Alt link: https://tech.yahoo.com/ai/meta-ai/articles/exclusive-meta-st...\nComments URL: https://news.ycombinator.com/item?id=47851948\nPoints: 454\n# Comments: 346",
+          "guid": "https://news.ycombinator.com/item?id=47851948",
+          "isoDate": "2026-04-21T17:40:39.000Z"
+        },
+        "pairedItem": [
+          {
+            "item": 0
+          }
+        ]
+      },
+      {
+        "json": {
+          "creator": "ahaspel",
+          "title": "Britannica11.org – a structured edition of the 1911 Encyclopædia Britannica",
+          "link": "https://britannica11.org/",
+          "pubDate": "Tue, 21 Apr 2026 17:33:50 +0000",
+          "dc:creator": "ahaspel",
+          "comments": "https://news.ycombinator.com/item?id=47851885",
+          "content": "\n<p>Article URL: <a href=\"https://britannica11.org/\">https://britannica11.org/</a></p>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47851885\">https://news.ycombinator.com/item?id=47851885</a></p>\n<p>Points: 260</p>\n<p># Comments: 93</p>\n",
+          "contentSnippet": "Article URL: https://britannica11.org/\nComments URL: https://news.ycombinator.com/item?id=47851885\nPoints: 260\n# Comments: 93",
+          "guid": "https://news.ycombinator.com/item?id=47851885",
+          "isoDate": "2026-04-21T17:33:50.000Z"
+        },
+        "pairedItem": [
+          {
+            "item": 0
+          }
+        ]
+      },
+      {
+        "json": {
+          "creator": "queenelvis",
+          "title": "The Vercel breach: OAuth attack exposes risk in platform environment variables",
+          "link": "https://www.trendmicro.com/en_us/research/26/d/vercel-breach-oauth-supply-chain.html",
+          "pubDate": "Tue, 21 Apr 2026 17:14:35 +0000",
+          "dc:creator": "queenelvis",
+          "comments": "https://news.ycombinator.com/item?id=47851634",
+          "content": "\n<p><i>Vercel April 2026 security incident</i> - <a href=\"https://news.ycombinator.com/item?id=47824463\">https://news.ycombinator.com/item?id=47824463</a> - April 2026 (485 comments)<p><i>A Roblox cheat and one AI tool brought down Vercel's platform</i> - <a href=\"https://news.ycombinator.com/item?id=47844431\">https://news.ycombinator.com/item?id=47844431</a> - April 2026 (145 comments)</p>\n<hr>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47851634\">https://news.ycombinator.com/item?id=47851634</a></p>\n<p>Points: 299</p>\n<p># Comments: 105</p>\n",
+          "contentSnippet": "Vercel April 2026 security incident - https://news.ycombinator.com/item?id=47824463 - April 2026 (485 comments)\nA Roblox cheat and one AI tool brought down Vercel's platform - https://news.ycombinator.com/item?id=47844431 - April 2026 (145 comments)\nComments URL: https://news.ycombinator.com/item?id=47851634\nPoints: 299\n# Comments: 105",
+          "guid": "https://news.ycombinator.com/item?id=47851634",
+          "isoDate": "2026-04-21T17:14:35.000Z"
+        },
+        "pairedItem": [
+          {
+            "item": 0
+          }
+        ]
+      },
+      {
+        "json": {
+          "creator": "macklinkachorn",
+          "title": "Trellis AI (YC W24) Is hiring engineers to build self-improving agents",
+          "link": "https://www.ycombinator.com/companies/trellis-ai/jobs/SvzJaTH-member-of-technical-staff-product-engineering-full-time",
+          "pubDate": "Tue, 21 Apr 2026 17:01:15 +0000",
+          "dc:creator": "macklinkachorn",
+          "comments": "https://news.ycombinator.com/item?id=47851456",
+          "content": "\n<p>Article URL: <a href=\"https://www.ycombinator.com/companies/trellis-ai/jobs/SvzJaTH-member-of-technical-staff-product-engineering-full-time\">https://www.ycombinator.com/companies/trellis-ai/jobs/SvzJaTH-member-of-technical-staff-product-engineering-full-time</a></p>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47851456\">https://news.ycombinator.com/item?id=47851456</a></p>\n<p>Points: 0</p>\n<p># Comments: 0</p>\n",
+          "contentSnippet": "Article URL: https://www.ycombinator.com/companies/trellis-ai/jobs/SvzJaTH-member-of-technical-staff-product-engineering-full-time\nComments URL: https://news.ycombinator.com/item?id=47851456\nPoints: 0\n# Comments: 0",
+          "guid": "https://news.ycombinator.com/item?id=47851456",
+          "isoDate": "2026-04-21T17:01:15.000Z"
+        },
+        "pairedItem": [
+          {
+            "item": 0
+          }
+        ]
+      },
+      {
+        "json": {
+          "creator": "pedrofranceschi",
+          "title": "CrabTrap: An LLM-as-a-judge HTTP proxy to secure agents in production",
+          "link": "https://www.brex.com/crabtrap",
+          "pubDate": "Tue, 21 Apr 2026 15:29:16 +0000",
+          "dc:creator": "pedrofranceschi",
+          "comments": "https://news.ycombinator.com/item?id=47850212",
+          "content": "\n<p><a href=\"https://www.brex.com/journal/building-crabtrap-open-source\" rel=\"nofollow\">https://www.brex.com/journal/building-crabtrap-open-source</a></p>\n<hr>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47850212\">https://news.ycombinator.com/item?id=47850212</a></p>\n<p>Points: 106</p>\n<p># Comments: 36</p>\n",
+          "contentSnippet": "https://www.brex.com/journal/building-crabtrap-open-source\nComments URL: https://news.ycombinator.com/item?id=47850212\nPoints: 106\n# Comments: 36",
+          "guid": "https://news.ycombinator.com/item?id=47850212",
+          "isoDate": "2026-04-21T15:29:16.000Z"
+        },
+        "pairedItem": [
+          {
+            "item": 0
+          }
+        ]
+      },
+      {
+        "json": {
+          "creator": "kolx",
+          "title": "Show HN: VidStudio, a browser based video editor that doesn't upload your files",
+          "link": "https://vidstudio.app/video-editor",
+          "pubDate": "Tue, 21 Apr 2026 11:58:16 +0000",
+          "dc:creator": "kolx",
+          "comments": "https://news.ycombinator.com/item?id=47847558",
+          "content": "\n<p>Hi HN,\nI built VidStudio, a privacy focused video editor that runs in the browser. I tried to keep it as frictionless as possible, so there are no accounts and no uploads. Everything is persisted on your\nmachine.<p>Some of the features: multi-track timeline, frame accurate seek, MP4 export, audio, video, image, and text tracks, and a WebGL backed canvas where available. It also works on mobile.<p>Under the hood, WebCodecs handles frame decode for timeline playback and scrubbing, which is what makes seeking responsive since decode runs on the hardware decoder when the browser supports it.\nFFmpeg compiled to WebAssembly handles final encode, format conversion, and anything WebCodecs does not cover. Rendering goes through Pixi.js on a WebGL canvas, with a software fallback when WebGL is\nnot available. Projects live in IndexedDB and the heavy work runs in Web Workers so the UI stays responsive during exports.<p>Happy to answer technical questions about the tradeoffs involved in keeping the whole pipeline client-side. Any feedback welcome.<p>Link: <a href=\"https://vidstudio.app/video-editor\" rel=\"nofollow\">https://vidstudio.app/video-editor</a></p>\n<hr>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47847558\">https://news.ycombinator.com/item?id=47847558</a></p>\n<p>Points: 263</p>\n<p># Comments: 86</p>\n",
+          "contentSnippet": "Hi HN,\nI built VidStudio, a privacy focused video editor that runs in the browser. I tried to keep it as frictionless as possible, so there are no accounts and no uploads. Everything is persisted on your\nmachine.\nSome of the features: multi-track timeline, frame accurate seek, MP4 export, audio, video, image, and text tracks, and a WebGL backed canvas where available. It also works on mobile.\nUnder the hood, WebCodecs handles frame decode for timeline playback and scrubbing, which is what makes seeking responsive since decode runs on the hardware decoder when the browser supports it.\nFFmpeg compiled to WebAssembly handles final encode, format conversion, and anything WebCodecs does not cover. Rendering goes through Pixi.js on a WebGL canvas, with a software fallback when WebGL is\nnot available. Projects live in IndexedDB and the heavy work runs in Web Workers so the UI stays responsive during exports.\nHappy to answer technical questions about the tradeoffs involved in keeping the whole pipeline client-side. Any feedback welcome.\nLink: https://vidstudio.app/video-editor\nComments URL: https://news.ycombinator.com/item?id=47847558\nPoints: 263\n# Comments: 86",
+          "guid": "https://news.ycombinator.com/item?id=47847558",
+          "isoDate": "2026-04-21T11:58:16.000Z"
+        },
+        "pairedItem": [
+          {
+            "item": 0
+          }
+        ]
+      },
+      {
+        "json": {
+          "creator": "milanm081",
+          "title": "Laws of Software Engineering",
+          "link": "https://lawsofsoftwareengineering.com",
+          "pubDate": "Tue, 21 Apr 2026 11:04:56 +0000",
+          "dc:creator": "milanm081",
+          "comments": "https://news.ycombinator.com/item?id=47847179",
+          "content": "\n<p>Article URL: <a href=\"https://lawsofsoftwareengineering.com\">https://lawsofsoftwareengineering.com</a></p>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47847179\">https://news.ycombinator.com/item?id=47847179</a></p>\n<p>Points: 913</p>\n<p># Comments: 450</p>\n",
+          "contentSnippet": "Article URL: https://lawsofsoftwareengineering.com\nComments URL: https://news.ycombinator.com/item?id=47847179\nPoints: 913\n# Comments: 450",
+          "guid": "https://news.ycombinator.com/item?id=47847179",
+          "isoDate": "2026-04-21T11:04:56.000Z"
+        },
+        "pairedItem": [
+          {
+            "item": 0
+          }
+        ]
+      },
+      {
+        "json": {
+          "creator": "geox",
+          "title": "Diverse organic molecules on Mars revealed by the first SAM TMAH experiment",
+          "link": "https://www.courthousenews.com/preserved-for-billions-of-years-organic-compounds-found-on-mars/",
+          "pubDate": "Tue, 21 Apr 2026 10:19:49 +0000",
+          "dc:creator": "geox",
+          "comments": "https://news.ycombinator.com/item?id=47846861",
+          "content": "\n<p><a href=\"https://www.nature.com/articles/s41467-026-70656-0\" rel=\"nofollow\">https://www.nature.com/articles/s41467-026-70656-0</a></p>\n<hr>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47846861\">https://news.ycombinator.com/item?id=47846861</a></p>\n<p>Points: 50</p>\n<p># Comments: 0</p>\n",
+          "contentSnippet": "https://www.nature.com/articles/s41467-026-70656-0\nComments URL: https://news.ycombinator.com/item?id=47846861\nPoints: 50\n# Comments: 0",
+          "guid": "https://news.ycombinator.com/item?id=47846861",
+          "isoDate": "2026-04-21T10:19:49.000Z"
+        },
+        "pairedItem": [
+          {
+            "item": 0
+          }
+        ]
+      },
+      {
+        "json": {
+          "creator": "kaipereira",
+          "title": "Making RAM at Home [video]",
+          "link": "https://www.youtube.com/watch?v=h6GWikWlAQA",
+          "pubDate": "Mon, 20 Apr 2026 23:35:06 +0000",
+          "dc:creator": "kaipereira",
+          "comments": "https://news.ycombinator.com/item?id=47842569",
+          "content": "\n<p>Article URL: <a href=\"https://www.youtube.com/watch?v=h6GWikWlAQA\">https://www.youtube.com/watch?v=h6GWikWlAQA</a></p>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47842569\">https://news.ycombinator.com/item?id=47842569</a></p>\n<p>Points: 165</p>\n<p># Comments: 29</p>\n",
+          "contentSnippet": "Article URL: https://www.youtube.com/watch?v=h6GWikWlAQA\nComments URL: https://news.ycombinator.com/item?id=47842569\nPoints: 165\n# Comments: 29",
+          "guid": "https://news.ycombinator.com/item?id=47842569",
+          "isoDate": "2026-04-20T23:35:06.000Z"
+        },
+        "pairedItem": [
+          {
+            "item": 0
+          }
+        ]
+      },
+      {
+        "json": {
+          "creator": "zorrn",
+          "title": "Changes to GitHub Copilot individual plans",
+          "link": "https://github.blog/news-insights/company-news/changes-to-github-copilot-individual-plans/",
+          "pubDate": "Mon, 20 Apr 2026 18:24:05 +0000",
+          "dc:creator": "zorrn",
+          "comments": "https://news.ycombinator.com/item?id=47838508",
+          "content": "\n<p>Article URL: <a href=\"https://github.blog/news-insights/company-news/changes-to-github-copilot-individual-plans/\">https://github.blog/news-insights/company-news/changes-to-github-copilot-individual-plans/</a></p>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47838508\">https://news.ycombinator.com/item?id=47838508</a></p>\n<p>Points: 391</p>\n<p># Comments: 152</p>\n",
+          "contentSnippet": "Article URL: https://github.blog/news-insights/company-news/changes-to-github-copilot-individual-plans/\nComments URL: https://news.ycombinator.com/item?id=47838508\nPoints: 391\n# Comments: 152",
+          "guid": "https://news.ycombinator.com/item?id=47838508",
+          "isoDate": "2026-04-20T18:24:05.000Z"
+        },
+        "pairedItem": [
+          {
+            "item": 0
+          }
+        ]
+      },
+      {
+        "json": {
+          "creator": "RayFitzgerald",
+          "title": "Bloom (YC P26) Is Hiring",
+          "link": "https://www.ycombinator.com/companies/trybloom/jobs",
+          "pubDate": "Mon, 20 Apr 2026 17:00:45 +0000",
+          "dc:creator": "RayFitzgerald",
+          "comments": "https://news.ycombinator.com/item?id=47837176",
+          "content": "\n<p>Article URL: <a href=\"https://www.ycombinator.com/companies/trybloom/jobs\">https://www.ycombinator.com/companies/trybloom/jobs</a></p>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47837176\">https://news.ycombinator.com/item?id=47837176</a></p>\n<p>Points: 0</p>\n<p># Comments: 0</p>\n",
+          "contentSnippet": "Article URL: https://www.ycombinator.com/companies/trybloom/jobs\nComments URL: https://news.ycombinator.com/item?id=47837176\nPoints: 0\n# Comments: 0",
+          "guid": "https://news.ycombinator.com/item?id=47837176",
+          "isoDate": "2026-04-20T17:00:45.000Z"
+        },
+        "pairedItem": [
+          {
+            "item": 0
+          }
+        ]
+      }
+    ],
+    "Limit": [
+      {
+        "json": {
+          "creator": "ineedasername",
+          "title": "FBI looks into dead or missing scientists tied to NASA, Blue Origin, SpaceX",
+          "link": "https://fortune.com/2026/04/21/scientists-disappear-die-nasa-space-blue-origin-spacex/",
+          "pubDate": "Wed, 22 Apr 2026 02:49:40 +0000",
+          "dc:creator": "ineedasername",
+          "comments": "https://news.ycombinator.com/item?id=47858246",
+          "content": "\n<p>Article URL: <a href=\"https://fortune.com/2026/04/21/scientists-disappear-die-nasa-space-blue-origin-spacex/\">https://fortune.com/2026/04/21/scientists-disappear-die-nasa-space-blue-origin-spacex/</a></p>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47858246\">https://news.ycombinator.com/item?id=47858246</a></p>\n<p>Points: 87</p>\n<p># Comments: 18</p>\n",
+          "contentSnippet": "Article URL: https://fortune.com/2026/04/21/scientists-disappear-die-nasa-space-blue-origin-spacex/\nComments URL: https://news.ycombinator.com/item?id=47858246\nPoints: 87\n# Comments: 18",
+          "guid": "https://news.ycombinator.com/item?id=47858246",
+          "isoDate": "2026-04-22T02:49:40.000Z"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      },
+      {
+        "json": {
+          "creator": "sorcercode",
+          "title": "Kuri – Zig based agent-browser alternative",
+          "link": "https://github.com/justrach/kuri",
+          "pubDate": "Wed, 22 Apr 2026 02:15:38 +0000",
+          "dc:creator": "sorcercode",
+          "comments": "https://news.ycombinator.com/item?id=47857964",
+          "content": "\n<p>Article URL: <a href=\"https://github.com/justrach/kuri\">https://github.com/justrach/kuri</a></p>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47857964\">https://news.ycombinator.com/item?id=47857964</a></p>\n<p>Points: 7</p>\n<p># Comments: 1</p>\n",
+          "contentSnippet": "Article URL: https://github.com/justrach/kuri\nComments URL: https://news.ycombinator.com/item?id=47857964\nPoints: 7\n# Comments: 1",
+          "guid": "https://news.ycombinator.com/item?id=47857964",
+          "isoDate": "2026-04-22T02:15:38.000Z"
+        },
+        "pairedItem": {
+          "item": 1
+        }
+      },
+      {
+        "json": {
+          "creator": "tambourine_man",
+          "title": "Global growth in solar \"the largest ever observed for any source\"",
+          "link": "https://arstechnica.com/science/2026/04/global-growth-in-solar-the-largest-ever-observed-for-any-source/",
+          "pubDate": "Wed, 22 Apr 2026 01:25:04 +0000",
+          "dc:creator": "tambourine_man",
+          "comments": "https://news.ycombinator.com/item?id=47857509",
+          "content": "\n<p>Article URL: <a href=\"https://arstechnica.com/science/2026/04/global-growth-in-solar-the-largest-ever-observed-for-any-source/\">https://arstechnica.com/science/2026/04/global-growth-in-solar-the-largest-ever-observed-for-any-source/</a></p>\n<p>Comments URL: <a href=\"https://news.ycombinator.com/item?id=47857509\">https://news.ycombinator.com/item?id=47857509</a></p>\n<p>Points: 60</p>\n<p># Comments: 4</p>\n",
+          "contentSnippet": "Article URL: https://arstechnica.com/science/2026/04/global-growth-in-solar-the-largest-ever-observed-for-any-source/\nComments URL: https://news.ycombinator.com/item?id=47857509\nPoints: 60\n# Comments: 4",
+          "guid": "https://news.ycombinator.com/item?id=47857509",
+          "isoDate": "2026-04-22T01:25:04.000Z"
+        },
+        "pairedItem": {
+          "item": 2
+        }
+      }
+    ],
+    "Execute Command": [
+      {
+        "json": {
+          "exitCode": 0,
+          "stderr": "",
+          "stdout": "Hello from duke\nhow are you doing"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "RSS Read1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Execute Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "RSS Read1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Execute Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "RSS Read1": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Command": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ab787f60-5529-44a0-8ba7-f3af900e2534",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b1aa7223ee18955792fc09c818a9bc62be22dc133e4154806bd4621aa2da560d"
+  },
+  "id": "oypDmuSll1dcsDTz",
+  "tags": []
+}
